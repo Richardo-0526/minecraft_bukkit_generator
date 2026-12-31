@@ -7,7 +7,7 @@ from tkinter import filedialog, messagebox, font as ft
 
 # ------------- 기본 변수
 
-version = 'v1.9.7'
+version = 'v1.10.1'
 difficulties = ["평화로움", "쉬움", "보통", "어려움"]
 difficulties_en = ["peaceful", "easy", "normal", "hard"]
 gamemodes = ["서바이벌", "크리에이티브", "모험", "관전"]
@@ -37,6 +37,8 @@ mods_status = False
 
 jvm_custom = ""
 
+recommend_jvm_args = True
+
 logs = ""
 
 bukkit_list = ["Vanilla", "Paper", "Purpur", "Plazma", "Leaves", "Pufferfish", "Folia", "Forge", "NeoForge", "Fabric", "Mohist", "CatServer", "Arclight", "Velocity", "SpongeVanilla"]
@@ -60,9 +62,9 @@ bukkit_update_versions_url = get_manifests["bukkit"]["update_versions_url"] if (
 
 # bukkit_api
 
-paper_get_jar_api = get_manifests["paper"]["get_jar_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_jar_api") != None) else "https://api.papermc.io/v2/projects/paper/versions/{selected_version}/builds/{selected_build}/downloads/paper-{selected_version}-{selected_build}.jar"
-folia_get_jar_api = get_manifests["folia"]["get_jar_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_jar_api") != None) else "https://api.papermc.io/v2/projects/folia/versions/{selected_version}/builds/{selected_build}/downloads/folia-{selected_version}-{selected_build}.jar"
-velocity_get_jar_api = get_manifests["velocity"]["get_jar_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_jar_api") != None) else "https://api.papermc.io/v2/projects/velocity/versions/{selected_version}/builds/{selected_build}/downloads/velocity-{selected_version}-{selected_build}.jar"
+paper_get_jar_api = get_manifests["paper"]["get_jar_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_jar_api") != None) else "https://fill.papermc.io/v3/projects/paper/versions/{selected_version}/builds/{selected_build}"
+folia_get_jar_api = get_manifests["folia"]["get_jar_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_jar_api") != None) else "https://fill.papermc.io/v3/projects/folia/versions/{selected_version}/builds/{selected_build}"
+velocity_get_jar_api = get_manifests["velocity"]["get_jar_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_jar_api") != None) else "https://fill.papermc.io/v3/projects/velocity/versions/{selected_version}/builds/{selected_build}"
 leaves_get_jar_api = get_manifests["leaves"]["get_jar_api"] if (get_manifests.get("leaves") != None) and (get_manifests["leaves"].get("get_jar_api") != None) else "https://api.leavesmc.org/v2/projects/leaves/versions/{selected_version}/builds/{selected_build}/downloads/leaves-{selected_version}-{selected_build}.jar"
 purpur_get_jar_api = get_manifests["purpur"]["get_jar_api"] if (get_manifests.get("purpur") != None) and (get_manifests["purpur"].get("get_jar_api") != None) else "https://api.purpurmc.org/v2/purpur/{selected_version}/{selected_build}/download"
 vanilla_versions_api = get_manifests["vanilla"]["versions_api"] if (get_manifests.get("vanilla") != None) and (get_manifests["vanilla"].get("versions_api") != None) else "https://launchermeta.mojang.com/mc/game/version_manifest.json"
@@ -87,9 +89,9 @@ arclight_versions_api = get_manifests["arclight"]["versions_api"] if (get_manife
 pufferfish_get_jar_api = get_manifests["pufferfish"]["get_jar_api"] if (get_manifests.get("pufferfish") != None) and (get_manifests["pufferfish"].get("get_jar_api") != None) else "https://ci.pufferfish.host/job/Pufferfish-1.{selected_version.split('.')[1]}/lastSuccessfulBuild/artifact/build/libs/pufferfish-paperclip-{selected_version}-R0.1-SNAPSHOT-mojmap.jar"
 spongevanilla_get_jar_api = get_manifests["spongevanilla"]["get_jar_api"] if (get_manifests.get("spongevanilla") != None) and (get_manifests["spongevanilla"].get("get_jar_api") != None) else "https://repo.spongepowered.org/repository/maven-releases/org/spongepowered/spongevanilla/{selected_build}/spongevanilla-{selected_build}-universal.jar"
 
-paper_get_build_api = get_manifests["paper"]["get_build_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_build_api") != None) else "https://api.papermc.io/v2/projects/paper/versions/{selected_version}"
-folia_get_build_api = get_manifests["folia"]["get_build_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_build_api") != None) else "https://api.papermc.io/v2/projects/folia/versions/{selected_version}"
-velocity_get_build_api = get_manifests["velocity"]["get_build_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_build_api") != None) else "https://api.papermc.io/v2/projects/velocity/versions/{selected_version}"
+paper_get_build_api = get_manifests["paper"]["get_build_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_build_api") != None) else "https://fill.papermc.io/v3/projects/paper/versions/{selected_version}"
+folia_get_build_api = get_manifests["folia"]["get_build_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_build_api") != None) else "https://fill.papermc.io/v3/projects/folia/versions/{selected_version}"
+velocity_get_build_api = get_manifests["velocity"]["get_build_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_build_api") != None) else "https://fill.papermc.io/v3/projects/velocity/versions/{selected_version}"
 leaves_get_build_api = get_manifests["leaves"]["get_build_api"] if (get_manifests.get("leaves") != None) and (get_manifests["leaves"].get("get_build_api") != None) else "https://api.leavesmc.org/v2/projects/leaves/versions/{selected_version}"
 purpur_get_build_api = get_manifests["purpur"]["get_build_api"] if (get_manifests.get("purpur") != None) and (get_manifests["purpur"].get("get_build_api") != None) else "https://api.purpurmc.org/v2/purpur/{selected_version}"
 forge_get_build_api = get_manifests["forge"]["get_build_api"] if (get_manifests.get("forge") != None) and (get_manifests["forge"].get("get_build_api") != None) else "https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml"
@@ -99,14 +101,14 @@ neoforge_get_build_api = get_manifests["neoforge"]["get_build_api"] if (get_mani
 arclight_get_build_api = get_manifests["arclight"]["get_build_api"] if (get_manifests.get("arclight") != None) and (get_manifests["arclight"].get("get_build_api") != None) else "https://files.hypoglycemia.icu/v1/files/arclight/minecraft/{selected_version}"
 spongevanilla_get_build_api = get_manifests["spongevanilla"]["get_build_api"] if (get_manifests.get("spongevanilla") != None) and (get_manifests["spongevanilla"].get("get_build_api") != None) else "https://dl-api.spongepowered.org/v2/groups/org.spongepowered/artifacts/spongevanilla/versions?tags=,minecraft:{selected_version}"
 
-paper_get_version_api = get_manifests["paper"]["get_version_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_version_api") != None) else "https://api.papermc.io/v2/projects/paper"
-folia_get_version_api = get_manifests["folia"]["get_version_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_version_api") != None) else "https://api.papermc.io/v2/projects/folia"
-velocity_get_version_api = get_manifests["velocity"]["get_version_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_version_api") != None) else "https://api.papermc.io/v2/projects/velocity"
+paper_get_version_api = get_manifests["paper"]["get_version_api"] if (get_manifests.get("paper") != None) and (get_manifests["paper"].get("get_version_api") != None) else "https://fill.papermc.io/v3/projects/paper"
+folia_get_version_api = get_manifests["folia"]["get_version_api"] if (get_manifests.get("folia") != None) and (get_manifests["folia"].get("get_version_api") != None) else "https://fill.papermc.io/v3/projects/folia"
+velocity_get_version_api = get_manifests["velocity"]["get_version_api"] if (get_manifests.get("velocity") != None) and (get_manifests["velocity"].get("get_version_api") != None) else "https://fill.papermc.io/v3/projects/velocity"
 leaves_get_version_api = get_manifests["leaves"]["get_version_api"] if (get_manifests.get("leaves") != None) and (get_manifests["leaves"].get("get_version_api") != None) else "https://api.leavesmc.org/v2/projects/leaves"
 purpur_get_version_api = get_manifests["purpur"]["get_version_api"] if (get_manifests.get("purpur") != None) and (get_manifests["purpur"].get("get_version_api") != None) else "https://api.purpurmc.org/v2/purpur"
 forge_get_version_api = get_manifests["forge"]["get_version_api"] if (get_manifests.get("forge") != None) and (get_manifests["forge"].get("get_version_api") != None) else "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json"
 fabric_get_version_api = get_manifests["fabric"]["get_version_api"] if (get_manifests.get("fabric") != None) and (get_manifests["fabric"].get("get_version_api") != None) else "https://meta.fabricmc.net/v2/versions/game"
-mohist_get_version_api = get_manifests["mohist"]["get_version_api"] if (get_manifests.get("mohist") != None) and (get_manifests["mohist"].get("get_version_api") != None) else "https://mohistmc.com/api/v2/projects/mohist"
+mohist_get_version_api = get_manifests["mohist"]["get_version_api"] if (get_manifests.get("mohist") != None) and (get_manifests["mohist"].get("get_version_api") != None) else "https://api.mohistmc.com/project/mohist/versions"
 neoforge_get_version_api = get_manifests["neoforge"]["get_version_api"] if (get_manifests.get("neoforge") != None) and (get_manifests["neoforge"].get("get_version_api") != None) else "https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge"
 plazma_versions = get_manifests["plazma"]["versions"] if (get_manifests.get("plazma") != None) and (get_manifests["plazma"].get("versions") != None) else ["1.21.8", "1.21.4", "1.21.3", "1.21.1", "1.20.6", "1.20.4", "1.20.2", "1.20.1", "1.19.4"]
 catserver_versions = get_manifests["catserver"]["versions"] if (get_manifests.get("catserver") != None) and (get_manifests["catserver"].get("versions") != None) else ["1.18.2", "1.16.5", "1.12.2"]
@@ -520,9 +522,42 @@ def create():
         p_var_update(20)
         # 버킷 파일 다운로드
         progress_text.config(text="버킷 파일 다운로드 중 . (1/2) | 버킷 코어 사이트 설정")
-        if selected_bukkit == "Paper": url = paper_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
-        elif selected_bukkit == "Folia": url = folia_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
-        elif selected_bukkit == "Velocity": url = velocity_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
+        if selected_bukkit == "Paper":
+            url = paper_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
+
+            headers = {
+                'accept': 'application/json',
+            }
+
+            response = requests.get(url, headers=headers)
+            response_json = response.json()
+            url = response_json["downloads"]["server:default"]["url"]
+
+        elif selected_bukkit == "Folia":
+            url = folia_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
+
+            headers = {
+                'accept': 'application/json',
+            }
+
+            response = requests.get(url, headers=headers)
+            response_json = response.json()
+            url = response_json["downloads"]["server:default"]["url"]
+            
+
+        elif selected_bukkit == "Velocity":
+            url = velocity_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
+            
+
+            headers = {
+                'accept': 'application/json',
+            }
+
+            response = requests.get(url, headers=headers)
+            response_json = response.json()
+            url = response_json["downloads"]["server:default"]["url"]
+            
+
         elif selected_bukkit == "Leaves": url = leaves_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
         elif selected_bukkit == "Purpur": url = purpur_get_jar_api.format(selected_version=selected_version, selected_build=selected_build)
         elif selected_bukkit == "Vanilla":
@@ -723,14 +758,20 @@ def create():
                 elif selected_bukkit == "NeoForge":
                     f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\njava -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} @libraries/net/neoforged/neoforge/{selected_build}/win_args.txt %* nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
                 else:
-                    f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\njava -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
+                    if recommend_jvm_var.get():
+                        f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\njava -Xms{selected_min_ram} -Xmx{selected_max_ram} {get_jvm_args(selected_version)} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
+                    else:
+                        f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\njava -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
             else:
                 if selected_bukkit == "Forge" and int(selected_version.split(".")[1]) >= 17:
                     f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\n"{java_path}" -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} @libraries/net/minecraftforge/forge/{selected_version}-{selected_build}/win_args.txt %* nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
                 elif selected_bukkit == "NeoForge":
                     f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\n"{java_path}" -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} @libraries/net/neoforged/neoforge/{selected_build}/win_args.txt %* nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
                 else:
-                    f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\n"{java_path}" -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
+                    if recommend_jvm_var.get():
+                        f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\n"{java_path}" -Xms{selected_min_ram} -Xmx{selected_max_ram} {get_jvm_args(selected_version)} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
+                    else:
+                        f.write(f'@echo off\ntitle {fn_replace}\n:main\ncls\n"{java_path}" -Xms{selected_min_ram} -Xmx{selected_max_ram} {jvm_custom} -jar server.jar nogui\nTIMEOUT 10 /NOBREAK\ngoto main')
             f.close()
         progress_text.config(text="실행 파일 생성 완료")
 
@@ -775,7 +816,7 @@ def create():
         
         logs = ""
         # eula 허용
-        if not (selected_bukkit == "Mohist" or selected_bukkit == "CatServer"):
+        if not (selected_bukkit == "Mohist" or selected_bukkit == "CatServer" or selected_bukkit == "Velocity"):
             progress_text.config(text="Eula 허용 중 . (1/5) | 버킷 폴더 경로 지정")
             os.chdir(dir_path_2)
 
@@ -955,7 +996,7 @@ def define_bukkit():
         plugins_button.config(state=tk.NORMAL)
         plugins_status = True
 
-    if selected_bukkit == "Mohist" or selected_bukkit == "NeoForge" or selected_bukkit == "Forge" or selected_bukkit == "CatServer" or (selected_bukkit == "Arclight" and (selected_build == "forge" or selected_build == "neoforge")):
+    if selected_bukkit == "Velocity" or selected_bukkit == "Mohist" or selected_bukkit == "NeoForge" or selected_bukkit == "Forge" or selected_bukkit == "CatServer" or (selected_bukkit == "Arclight" and (selected_build == "forge" or selected_build == "neoforge")):
         # server_propeties_button.config(state=tk.DISABLED)
         server_f_status = False
 
@@ -975,6 +1016,44 @@ def get_build_version_thread(event) -> None:
     thread = threading.Thread(target=get_build_version, args=(event,))
     thread.daemon = True
     thread.start()
+
+def get_jvm_args(selected_version: str) -> str:
+    '''선택한 버전의 추천 JVM 인수 값을 출력합니다.'''
+
+    selected_bukkit = bukkit_genre.get()
+    flags_t = ""
+
+    if selected_bukkit == "Paper":
+        headers = {
+            'accept': 'application/json',
+        }
+
+        response = requests.get(paper_get_build_api.format(selected_version=selected_version), headers=headers)
+        response_json = response.json()
+        flags = response_json["version"]["java"]["flags"]["recommended"]
+        flags_t = " ".join(flags)
+
+    if selected_bukkit == "Folia":
+        headers = {
+            'accept': 'application/json',
+        }
+
+        response = requests.get(folia_get_build_api.format(selected_version=selected_version), headers=headers)
+        response_json = response.json()
+        flags = response_json["version"]["java"]["flags"]["recommended"]
+        flags_t = " ".join(flags)
+
+    if selected_bukkit == "Velocity":
+        headers = {
+            'accept': 'application/json',
+        }
+
+        response = requests.get(velocity_get_build_api.format(selected_version=selected_version), headers=headers)
+        response_json = response.json()
+        flags = response_json["version"]["java"]["flags"]["recommended"]
+        flags_t = " ".join(flags)
+
+    return flags_t
 
 def get_build_version(event) -> None:
     '''선택한 버킷과 MC 버전에 맞는 빌드를 불러온 후 반영'''
@@ -1076,9 +1155,7 @@ def get_build_version(event) -> None:
 
         response = requests.get(mohist_get_build_api.format(selected_version=selected_version), headers=headers)
         response_json = response.json()
-        builds = response_json
-        for i in range(len(builds)):
-            builds[i] = (builds[i]['id'])
+        builds = [build['id'] for build in response_json]
 
         builds.sort(reverse=True)
 
@@ -1161,6 +1238,11 @@ def get_bukkit_version(event):
         response = requests.get(paper_get_version_api, headers=headers)
         response_json = response.json()
         versions = response_json["versions"]
+        v_list = []
+        for i in versions:
+            for j in versions[i]:
+                v_list.append(j)
+        versions = v_list
         versions.sort(reverse=True, key=Version)
 
     elif selected_bukkit == "Folia":
@@ -1171,6 +1253,11 @@ def get_bukkit_version(event):
         response = requests.get(folia_get_version_api, headers=headers)
         response_json = response.json()
         versions = response_json["versions"]
+        v_list = []
+        for i in versions:
+            for j in versions[i]:
+                v_list.append(j)
+        versions = v_list
         versions.sort(reverse=True, key=Version)
 
     elif selected_bukkit == "Velocity":
@@ -1181,6 +1268,11 @@ def get_bukkit_version(event):
         response = requests.get(velocity_get_version_api, headers=headers)
         response_json = response.json()
         versions = response_json["versions"]
+        v_list = []
+        for i in versions:
+            for j in versions[i]:
+                v_list.append(j)
+        versions = v_list
         versions.sort(reverse=True)
 
     elif selected_bukkit == "Leaves":
@@ -1245,8 +1337,9 @@ def get_bukkit_version(event):
 
         response = requests.get(mohist_get_version_api, headers=headers)
         response_json = response.json()
-        versions = response_json["versions"]
+        v_list = [version["name"] for version in response_json]
 
+        versions = v_list
         versions.sort(reverse=True, key=Version)
 
     elif selected_bukkit == "NeoForge":
@@ -2223,6 +2316,7 @@ def detail_settings():
 def close_etc_bukkit_settings():
     global jvm_custom
     jvm_custom = jvm_custom_entry.get()
+    recommend_jvm_args = recommend_jvm_var.get()
     etc_bukkit_settings_ui.destroy()
 
 def etc_bukkit_settings():
@@ -2260,6 +2354,10 @@ def etc_bukkit_settings():
     jvm_custom_entry = ttk.Entry(main_frame, width=25, font=font)
     jvm_custom_entry.insert(0, jvm_custom)
     jvm_custom_entry.grid(row=0, column=1, padx=5, pady=5)
+
+    global jvm_custom_recommend_button
+    jvm_custom_recommend_button = ttk.Checkbutton(main_frame, text="JVM 권장 옵션 사용", variable=recommend_jvm_var)
+    jvm_custom_recommend_button.grid(row=1, column=0, columnspan=2, padx=5, pady=5)
 
 def define_settings():
     global gamemode, difficulty, pvp, spawn_protection, allow_flight, max_players, allow_command_block, port, whitelist, motd, level_type
@@ -2401,6 +2499,7 @@ if __name__ == "__main__":
     whitelistVar.set(False)
     allowFlightVar = tk.BooleanVar()
     allowFlightVar.set(False)
+    recommend_jvm_var = tk.BooleanVar(value=recommend_jvm_args)
     p_var = tk.DoubleVar()
 
     # tk 변수
@@ -2561,6 +2660,6 @@ if __name__ == "__main__":
 
     # show_warning("버킷 제작기", "이 제작기를 이용해 버킷을 제작하는 경우, Minecraft EULA에 동의한 것으로 간주됩니다.\n동의하지 않으실 경우 프로그램을 종료해 주세요.")
     
-# 아래 설정을 TRUE로 변경하면 Minecraft EULA(https://aka.ms/MinecraftEULA)에 동의한 것으로 간주됩니다.")
+    # 아래 설정을 TRUE로 변경하면 Minecraft EULA(https://aka.ms/MinecraftEULA)에 동의한 것으로 간주됩니다.")
 
     window.mainloop()
